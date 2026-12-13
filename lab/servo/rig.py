@@ -10,6 +10,7 @@ from optics_config import WRIST_R, WRIST_P, CAMERAS, DOTS, N, PAIR, TOOL
 BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE))
 import station as base
+from appearance import configure, enhanced
 
 def build(layout=None, opaque=False):
     # Decorate the XML generator before compilation. All dots are rendered solids
@@ -37,7 +38,11 @@ def build(layout=None, opaque=False):
                 # Real opening through the annular top, including collisions.
                 return base.band(b,'cap_rim',.0238,.030,.024,.030,'toolmetal',32)
         return original(b,name,typ,mat,**kw)
-    with patch.object(base,'geom',decorate):
+    original_xml = base.tostring
+    def styled_xml(root, **kwargs):
+        configure(root)
+        return original_xml(root, **kwargs)
+    with patch.object(base,'geom',decorate), patch.object(base,'tostring',styled_xml):
         m = base.station(layout)
     site = m.site('assembly_grip_pinch')
     assert np.allclose(site.quat,[1,0,0,0])
@@ -56,7 +61,7 @@ class Cameras:
     def capture(self,d,key):
         rend = self.scene
         rend.update_scene(d,camera=key)
-        rend.scene.flags[mj.mjtRndFlag.mjRND_SHADOW]=False
+        rend.scene.flags[mj.mjtRndFlag.mjRND_SHADOW]=enhanced()
         rgb = rend.render().copy()
         rend.enable_depth_rendering()
         try:

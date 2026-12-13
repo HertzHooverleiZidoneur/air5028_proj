@@ -1,6 +1,7 @@
 """Offline only. Left camera is fixed, the inset follows the part or wrist camera."""
 from live import run
 from rig import build, BASE
+from appearance import enhanced
 from report import font, text, read, INK, GOLD
 from scene_setup import draw_setup
 from cameras import OVERVIEW, detail
@@ -41,13 +42,14 @@ class Replay:
         self.d = mj.MjData(self.m)
         self.big = mj.Renderer(self.m,height=508,width=856,max_geom=2200)
         self.small = mj.Renderer(self.m,height=340,width=340,max_geom=2200)
-        self.m.vis.headlight.diffuse[:] = [.35,.35,.35]
+        if not enhanced():
+            self.m.vis.headlight.diffuse[:] = [.35,.35,.35]
         pose(self.m,'overhead',*OVERVIEW)
         self.rows = [v for v in self.rec['observations'] if 'offset_mm' in v]
 
     def render(self,rend,key):
         rend.update_scene(self.d,camera=key)
-        rend.scene.flags[mj.mjtRndFlag.mjRND_SHADOW] = False
+        rend.scene.flags[mj.mjtRndFlag.mjRND_SHADOW] = enhanced()
         return Image.fromarray(rend.render())
 
     def frame(self,i):

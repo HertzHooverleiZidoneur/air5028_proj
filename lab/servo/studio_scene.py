@@ -4,6 +4,7 @@ import json
 import numpy as np
 import mujoco as mj
 from rig import build
+from appearance import enhanced
 from scene_setup import draw_setup
 
 HERE = Path(__file__).resolve().parent
@@ -39,7 +40,8 @@ class Recording:
         self.model.stat.extent = 1.31
         self.model.vis.global_.azimuth = 75.
         self.model.vis.global_.elevation = -25.
-        self.model.vis.headlight.diffuse[:] = [.38,.38,.38]
+        if not enhanced():
+            self.model.vis.headlight.diffuse[:] = [.38,.38,.38]
 
     def index(self,t):
         return max(0,int(self.times.searchsorted(t,side='right'))-1)
