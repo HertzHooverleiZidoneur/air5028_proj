@@ -1,0 +1,33 @@
+{
+  "seeds": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+  ],
+  "case": "drop",
+  "sha256": {
+    "batch_optical.py": "bf971490f1cab8fc29d23c54d7ddcdee541e1444d7e7c1b4bf058988550bb804",
+    "full.py": "f0c27fd6ec1051044ab939b048eb09e1c5dcf436a8b9cbf5924cdc9f4e6cc229",
+    "live.py": "849d8ef63afee59c793f0fb7bf3a2a5fd604df940ddf8afac002f2f2e54a98d3",
+    "flow.py": "fb6421859a9c8895f84ea47802127838c7f1cbba2c6619f45f79705f4486b649",
+    "policy.py": "9ce4de54977a31b9c1e7b5986602b23c570875e17bf0d4557908a59315403a5b",
+    "observe.py": "8ee72d237b0dcfb72d7dd15039b548130f12e8dbebf81171f0d4dfe371b379b7",
+    "optics_config.py": "3f0c9b076fba44b6ed63b5b5aeb64a2f6df17f9ea55d04a0852b2fb29e75d6c0",
+    "rig.py": "49d13f8dfc7cc485dae10de97ca2ce42536c324cc66e1ed417a6642540bea57b",
+    "score.py": "88874b128f0af72d12c73aca50ee08364b1d3f00e312327f8675bb9981ffb913",
+    "../experiment.py": "067a05b6671b1bc0dc692ba75925059a75faed53c8612e1415aacd27dd5c78fe",
+    "../run.py": "16a75b606ee4a9a0e36f51cc941f7734b24cfb5ef5525b55f9bd4b6b31824b63",
+    "../station.py": "0c56d660b2f07c700fd909edea043c0d75b3985bfe0b842723d89219477e3e66",
+    "../planner.py": "bafa9855300840261a1513434a98505d2ed35dce93ba2387d7b6703728f53339",
+    "../scene_setup.py": "07093b8969117e36dc01f5938f7a6d0a9bbd8b60fb5afbe960f9c2f68c7d3a83",
+    "../view_sensor.py": "306d02c62f1f9252928c06447041c30c7b0e35753a7bc9a47eaa20770b2b86a0",
+    "../vision.py": "260d0b29d13b6e5c407eab1c7cb07f789e8ddafd8a7136da7ae16c27fbc2a724"
+  }
+}

@@ -1,0 +1,7 @@
+# Python 3.12 / Linux x86_64. Dynamics, calibrated cameras and verification.
+mujoco==3.12.0
+numpy==2.5.1
+scipy==1.17.0
+Pillow==12.3.0
+PyOpenGL==4.0.0a1
+glfw==2.10.0

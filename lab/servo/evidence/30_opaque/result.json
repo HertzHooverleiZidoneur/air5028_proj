@@ -1,0 +1,30 @@
+{
+  "seed": 30,
+  "case": "opaque",
+  "restart_s": 72.0000000000136,
+  "passed": false,
+  "stop": "missing visual evidence at hover",
+  "sim_s": 7.045999999999446,
+  "frames": 6,
+  "observations": [
+    {
+      "name": "hover",
+      "sim_s": 6.685999999999486,
+      "missing": "rose: expected 1 dots, saw 0",
+      "attempt": 1
+    },
+    {
+      "name": "hover",
+      "sim_s": 6.865999999999466,
+      "missing": "rose: expected 1 dots, saw 0",
+      "attempt": 2
+    },
+    {
+      "name": "hover",
+      "sim_s": 7.045999999999446,
+      "missing": "rose: expected 1 dots, saw 0",
+      "attempt": 3
+    }
+  ],
+  "audit": {}
+}

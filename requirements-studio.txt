@@ -1,0 +1,4 @@
+# Separate environment used only to inspect archived joint trajectories.
+mujoco==4.1.0
+numpy==2.5.1
+scipy==1.17.0

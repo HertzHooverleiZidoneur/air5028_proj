@@ -1,0 +1,32 @@
+# Local runtimes and generated outputs
+.venv*/
+venv/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+runs/
+build/
+dist/
+*.log
+*.tmp
+*.zip
+*.tar.gz
+imgui.ini
+MUJOCO_LOG.TXT
+# Personal configuration
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.token
+.ssh/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

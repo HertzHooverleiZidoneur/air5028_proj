@@ -1,0 +1,11 @@
+{
+  "frames": 46,
+  "outputs": 48,
+  "move": 43,
+  "grip": 2,
+  "wait": 3,
+  "turns": 1.0217630644958768,
+  "advance_mm": 1.2246806747278627,
+  "all_match": true,
+  "mujoco_imported": false
+}
