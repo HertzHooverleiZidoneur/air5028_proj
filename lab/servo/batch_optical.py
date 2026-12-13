@@ -7,6 +7,8 @@ HERE=Path(__file__).resolve().parent
 def sources():
     files = [HERE/(s+'.py') for s in ['batch_optical','full','live','flow','policy','observe','optics_config','rig','score']]
     files += [HERE.parent/(s+'.py') for s in ['experiment','run','station','planner','scene_setup','view_sensor','vision']]
+    files += [HERE/'appearance.py']
+    files += sorted((HERE.parent/'assets/surfaces').glob('*.png'))
     return {os.path.relpath(p,HERE):hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
 
 def launch(pair):
