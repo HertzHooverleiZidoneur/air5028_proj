@@ -141,18 +141,28 @@ def cycle(robot):
     tool = robot.view('bay','handle').socket()
     held(a,tool,tool.p+.120*Z,np.eye(3),1.5)
     tool = robot.view('bay','raised').socket()
-    held(a,tool,np.array([.160,-.145,.305]),np.eye(3))
+    if hasattr(robot, 'transport_tool'):
+        robot.transport_tool(tool, np.array([.160,-.145,.305]))
+    else:
+        held(a,tool,np.array([.160,-.145,.305]),np.eye(3))
     tool = robot.view('bay','present').socket()
-    robot.take(b,'tool',tool.p+tool.r@[-.064,0.,.022],WRIST_R,0,255)
+    robot.take(b,'tool',tool.p+tool.r@[-.064,0.,.022],
+               (tool.r@WRIST_R if getattr(robot,'recovery_result',None) else WRIST_R),0,255)
     require(min(robot.sense_pads(a))>.04,'supply released too soon')
     robot.open(a)
-    robot.raise_hand(a)
+    if getattr(robot,'recovery_result',None):
+        robot.withdraw_donor()
+        robot.level_receiver()
+    else:
+        robot.raise_hand(a)
     before = robot.view('wrist','received_tool').socket()
     held(b,before,before.p+.016*Z,np.eye(3),.85)
     after = robot.view('wrist','raised_tool').socket()
     err = np.linalg.norm(after.p-before.p-.016*Z)
     require(min(robot.sense_pads(b))>.04 and err<.014,'lost tool in handoff')
     robot.done(4,lift_error_mm=1000*err)
+    if getattr(robot,'recovery_result',None):
+        robot.restore_empty_supply()
 
     robot.stage_start(5,'visual alignment')
     servo(robot.sensors,lambda s:robot.tcp(robot.side[s]),robot.pressure,
