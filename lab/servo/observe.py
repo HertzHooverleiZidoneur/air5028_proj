@@ -31,6 +31,7 @@ class Frame:
         self.h,self.w = depth.shape
         self.f = .5*self.h/np.tan(np.deg2rad(.5*CAMERAS[key][1]))
         self.depth = depth
+        self.rgb = rgb
         self.labels = np.zeros(depth.shape, dtype='uint8')
         for i in range(3):
             ch = rgb[:,:,i]
@@ -75,7 +76,7 @@ class Frame:
             raise Blind(f'{part}: pair inconsistent')
         return Part((p+q)*.5-[0,0,z],rz(np.arctan2(v[1],v[0])))
 
-    def socket(self):
+    def socket(self, min_up=.980):
         pts = np.vstack((self.dots('lime'), self.dots('blue',3)))
         center = pts.mean(axis=0)
         vec = pts-center
@@ -86,6 +87,6 @@ class Frame:
         u,_,vh = np.linalg.svd((pts-center).T@X)
         R = u@np.diag([1,1,np.linalg.det(u@vh)])@vh
         residual = np.linalg.norm(pts-center-X@R.T,axis=1).max()
-        if residual>.0006 or R[2,2]<.980:
+        if residual>.0006 or R[2,2]<min_up:
             raise Blind(f'poor tool fit {residual*1000:.2f} mm')
         return Part(center-R@TOOL.mean(axis=0),R)
