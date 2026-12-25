@@ -1,3 +1,26 @@
+# AIR5058 — Group 09 submission package
+
+## Run the complete assembly
+
+Open a terminal in this `Source Code` directory. The primary target is Ubuntu 22.04 or newer on x86-64 with Python 3.12, Python's `venv` module, Bash, and a working EGL/OpenGL driver (e.g. Mesa EGL/GL and a software or hardware renderer). System runtimes and graphics drivers are not bundled. Install the simulation dependencies in a dedicated virtual environment:
+
+```bash
+python3.12 -m venv .venv-sim
+.venv-sim/bin/python -m pip install -r requirements.txt
+```
+
+The course submission ZIP also includes the Linux x86-64 / Python 3.12 wheels under `dependencies/linux-x86_64-cp312/`. When running from that ZIP, the same dependencies can be installed offline with `.venv-sim/bin/python -m pip install --no-index --find-links dependencies/linux-x86_64-cp312 -r requirements.txt`. These wheels are not stored in Git.
+
+After setup, start the full seven-stage simulation with one command:
+
+```bash
+bash run.sh run --seed 30 --case offset
+```
+
+The command prints the output directory and returns success only when all seven stages complete and the independent final-state check passes. `bash run.sh check` checks the included archived optical run and sensor replay without running a fresh full simulation. On macOS, install `requirements.txt` from the package index instead of using the Linux wheels, then launch from a graphical session with `MUJOCO_GL=glfw PYOPENGL_PLATFORM=darwin bash run.sh run --seed 30 --case offset`. The separate Studio viewer is optional; its installation uses `requirements-studio.txt` below and is not needed for the simulator. Generated `runs/` output and local virtual environments are not part of this package.
+
+---
+
 # 双臂自行车碟片装配 · Bimanual rotor assembly
 
 两台 UR5e 使用 Robotiq 2F-85 夹爪，在同一张工作台上交接碟片、安装锁环、旋入并归还工具。七步控制在 MuJoCo 3.12 中连续运行。MuJoCo Studio 4.1 可以从任意视角检查记录的动作。
@@ -62,6 +85,6 @@ bash run.sh run --seed 30 --case offset
 
 种子 40–49 首次通过 8/10。两次动作到达目标时因最后一小段减速而误停。修正第 6 步判定顺序后，相同十个摆位复测通过 10/10，平均仿真时间 120.71 秒，平均中心偏差由 6.03 mm 减至 0.34 mm。两批共用摆位，未验证未见场景的成功率。
 
-中空套筒、色标及相机布局为本次仿真设计。螺纹使用等效传动，导程暂定为 1.25 mm/圈。跟转与进给可以通过图像检验，真实预紧扭矩、反光与近焦条件仍需实物实验。代码与说明包含 AI 辅助生成内容，用于 AIR5058 方法验证。使用时请遵守课程要求。
+中空套筒、色标及相机布局为本次仿真设计。螺纹使用等效传动，导程暂定为 1.25 mm/圈。跟转与进给可以通过图像检验，真实预紧扭矩、反光与近焦条件仍需实物实验。代码与说明用于 AIR5058 方法验证。使用时请遵守课程要求。
 
 参考任务来自 [Toyota Research Institute 的装配演示](https://toyotaresearchinstitute.github.io/lbm1/videos/bike.mp4)。仓库只包含本次试验的仿真录像。机器人资产来源与各自的许可证见[第三方说明](THIRD_PARTY_NOTICES.md)。

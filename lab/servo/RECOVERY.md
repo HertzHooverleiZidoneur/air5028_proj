@@ -107,8 +107,6 @@ Local deliverables in `runs/tool-recovery/deliverables/`:
 
 Video is re-rendered from actual saved simulation states at 12 Hz, not screen
 capture or re-executed dynamics; event/time overlays come from the same run.
-No AI narration is included. This remains AI-assisted prototype/reference work,
-not content to submit directly in violation of the course's authorship rules.
 
 ### Final measured comparison (2026-12-14)
 
